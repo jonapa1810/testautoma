@@ -1,0 +1,26 @@
+{
+  "co_clave": "CO-002",
+  "decision_organizacional": "identidad_unica_habitacion",
+  "dominio_propietario": "PMS",
+  "dominios_participantes": [
+    "API"
+  ],
+  "tipo": "exclusiva",
+  "cambio_recibido": "Dos hoteles hermanos listan la misma habitación física con IDs distintos.",
+  "acuerdos_alcanzados": "El identificador único de habitación lo asigna PMS de forma centralizada, sin importar cuántos hoteles la listen.",
+  "respuestas": {
+    "API": {
+      "tipo": "no_acepto",
+      "justificacion": "Fusionar IDs de habitación rompe las reservaciones ya confirmadas que referencian el ID viejo."
+    }
+  },
+  "decision_final": "El ID centralizado se asigna a partir de hoy; los IDs viejos quedan como alias de solo lectura para reservaciones existentes.",
+  "impacto_por_dominio": {
+    "PMS": "asignar el ID centralizado y mantener la tabla de alias.",
+    "API": "resolver alias a ID centralizado de forma transparente para reservaciones existentes."
+  },
+  "resuelto_por_arquitecto": false,
+  "notas_arquitecto": null,
+  "estado": "cerrada",
+  "cerrada_en": "2026-08-09T22:42:00.632601+00:00"
+}

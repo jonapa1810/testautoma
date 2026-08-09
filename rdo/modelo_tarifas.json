@@ -1,0 +1,26 @@
+{
+  "co_clave": "CO-002",
+  "decision_organizacional": "modelo_tarifas",
+  "dominio_propietario": "PMS",
+  "dominios_participantes": [
+    "API"
+  ],
+  "tipo": "compartida",
+  "cambio_recibido": "Cada hotel hermano fija su propia tarifa para la misma habitación física.",
+  "acuerdos_alcanzados": "Cada hotel sigue fijando su tarifa; PMS agrega un 'precio_referencia' de solo lectura para comparar disponibilidad entre hermanos, sin tocar 'precio_lista'.",
+  "respuestas": {
+    "API": {
+      "tipo": "no_acepto",
+      "justificacion": "Un campo adicional en el mismo recurso igual obliga a versionar el contrato público; el costo de mantenimiento es el mismo que centralizar la tarifa."
+    }
+  },
+  "decision_final": "Se agrega 'precio_referencia' de solo lectura, como propuso PMS. API versiona su contrato (v2) pero mantiene v1 sin cambios durante dos ciclos de deprecación.",
+  "impacto_por_dominio": {
+    "PMS": "calcular y publicar 'precio_referencia' junto al precio de cada hotel.",
+    "API": "publicar el contrato v2 con 'precio_referencia'; mantener v1 vigente durante la transición."
+  },
+  "resuelto_por_arquitecto": true,
+  "notas_arquitecto": "La necesidad de PMS —comparar disponibilidad entre hermanos— es real y no tiene alternativa dentro de su dominio. El costo de versionado que señala API es válido pero manejable con una ventana de deprecación; no justifica bloquear la decisión indefinidamente.",
+  "estado": "cerrada",
+  "cerrada_en": "2026-08-09T22:42:00.633538+00:00"
+}

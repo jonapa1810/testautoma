@@ -57,3 +57,9 @@ class Agente:
     def escalar(self, clave: str, motivo: str):
         print(f"  [{self.dominio}] escala '{clave}' al Arquitecto Principal: {motivo}")
         return self.bus.escalar(clave, self.dominio, motivo)
+
+    # -- Arquitecto Principal ------------------------------------------------
+
+    def resolver_escalacion(self, clave: str, decision_final: str, impacto_por_dominio: dict[str, str], notas: str):
+        print(f"  [{self.dominio}] resuelve la escalación de '{clave}'")
+        return self.bus.resolver_escalacion(clave, decision_final, impacto_por_dominio, notas)

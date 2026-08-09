@@ -85,6 +85,8 @@ class Decision:
     decision_final: str | None = None
     impacto_por_dominio: dict[str, str] = field(default_factory=dict)
     motivo_escalacion: str | None = None
+    resuelto_por_arquitecto: bool = False
+    notas_arquitecto: str | None = None
     iniciada_en: datetime = field(default_factory=lambda: datetime.now(timezone.utc))
     cerrada_en: datetime | None = None
 

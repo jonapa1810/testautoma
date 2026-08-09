@@ -171,30 +171,7 @@ class Bus:
             )
 
         self._consumir_tarea_proceso(clave, dominio, AccionProceso.INTEGRAR_RESPUESTAS)
-
-        decision.estado = EstadoDecision.CERRADA
-        decision.decision_final = decision_final
-        decision.impacto_por_dominio = impacto_por_dominio
-        decision.cerrada_en = datetime.now(timezone.utc)
-
-        self._emitir_rdo(decision)
-
-        # Etapa 10: una tarea de implementación por dominio impactado
-        for dominio_impl, detalle in impacto_por_dominio.items():
-            self.tareas.append(
-                Tarea(
-                    id=f"{clave}::impl::{dominio_impl}",
-                    dominio=dominio_impl,
-                    descripcion=detalle,
-                    depende_de=clave,
-                    estado=EstadoTarea.PENDIENTE,
-                )
-            )
-        # Tareas que ya existían bloqueadas en espera de esta DO
-        for tarea in self.tareas:
-            if tarea.depende_de == clave and tarea.estado == EstadoTarea.BLOQUEADA:
-                tarea.estado = EstadoTarea.PENDIENTE
-
+        self._finalizar_cierre(decision, decision_final, impacto_por_dominio)
         return decision
 
     def escalar(self, clave: str, dominio: str, motivo: str) -> Decision:
@@ -203,6 +180,51 @@ class Bus:
         decision.estado = EstadoDecision.ESCALADA
         decision.motivo_escalacion = motivo
         return decision
+
+    # -- El Arquitecto Principal resuelve una decisión escalada -------------
+
+    def resolver_escalacion(
+        self, clave: str, decision_final: str, impacto_por_dominio: dict[str, str], notas: str
+    ) -> Decision:
+        decision = self._decision(clave)
+        if decision.estado != EstadoDecision.ESCALADA:
+            raise ErrorDeProtocolo(
+                f"'{clave}' no está escalada (está '{decision.estado.value}') — el Arquitecto "
+                "solo resuelve decisiones que fueron escaladas por su propietario."
+            )
+        if not notas.strip():
+            raise ErrorDeProtocolo("El Arquitecto debe dejar constancia de por qué resolvió así.")
+
+        decision.resuelto_por_arquitecto = True
+        decision.notas_arquitecto = notas
+        self._finalizar_cierre(decision, decision_final, impacto_por_dominio)
+        return decision
+
+    def _finalizar_cierre(
+        self, decision: Decision, decision_final: str, impacto_por_dominio: dict[str, str]
+    ) -> None:
+        """Etapa 9 (RDO) + 10 (tareas de implementación), común a un cierre
+        normal y a una resolución del Arquitecto sobre una escalación."""
+        decision.estado = EstadoDecision.CERRADA
+        decision.decision_final = decision_final
+        decision.impacto_por_dominio = impacto_por_dominio
+        decision.cerrada_en = datetime.now(timezone.utc)
+
+        self._emitir_rdo(decision)
+
+        for dominio_impl, detalle in impacto_por_dominio.items():
+            self.tareas.append(
+                Tarea(
+                    id=f"{decision.clave}::impl::{dominio_impl}",
+                    dominio=dominio_impl,
+                    descripcion=detalle,
+                    depende_de=decision.clave,
+                    estado=EstadoTarea.PENDIENTE,
+                )
+            )
+        for tarea in self.tareas:
+            if tarea.depende_de == decision.clave and tarea.estado == EstadoTarea.BLOQUEADA:
+                tarea.estado = EstadoTarea.PENDIENTE
 
     # -- Etapa 11 (validación) y 12 (cierre del CO) -------------------------
 
@@ -308,6 +330,8 @@ class Bus:
             },
             "decision_final": decision.decision_final,
             "impacto_por_dominio": decision.impacto_por_dominio,
+            "resuelto_por_arquitecto": decision.resuelto_por_arquitecto,
+            "notas_arquitecto": decision.notas_arquitecto,
             "estado": decision.estado.value,
             "cerrada_en": decision.cerrada_en.isoformat() if decision.cerrada_en else None,
         }
@@ -325,6 +349,11 @@ class Bus:
         ) or "- (sin participantes)"
         impacto = "\n".join(
             f"- **{dom}**: {imp}" for dom, imp in decision.impacto_por_dominio.items()
+        )
+        arquitecto = (
+            f"\n## Resuelto por el Arquitecto Principal\n{decision.notas_arquitecto}\n"
+            if decision.resuelto_por_arquitecto
+            else ""
         )
         return f"""# Registro de Decisión Organizacional
 
@@ -344,7 +373,7 @@ class Bus:
 
 ### Respuestas de los participantes
 {respuestas}
-
+{arquitecto}
 ## Decisión final
 {decision.decision_final}
 

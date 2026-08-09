@@ -125,7 +125,35 @@ El catálogo marca cada decisión con un tipo, y eso cambia qué significa
   implementa sin acuerdo. En una decisión exclusiva esta regla no aplica:
   el propietario puede cerrar aunque quede una objeción sin resolver.
 
-## 6. Formato de una Propuesta de Acuerdo
+## 6. El Arquitecto Principal
+
+El Arquitecto Principal no es un dominio más — no aparece en el catálogo
+como propietario de ninguna decisión de producto, y no participa en
+negociaciones normales. Su única función es resolver una Decisión
+Organizacional cuando el propietario la escaló (Regla 6) porque, tras
+reformular la propuesta, sigue sin haber acuerdo real entre los dominios
+involucrados.
+
+Cuando resuelve una escalación:
+
+- Su decisión es **vinculante y final** — no se vuelve a escalar ni se
+  vota. Cierra la DO igual que lo haría el propietario, con las mismas
+  consecuencias (se emite el RDO, se generan las tareas de implementación
+  por dominio).
+- El RDO que resulta de una escalación queda marcado como tal, con la nota
+  del Arquitecto sobre por qué resolvió así — la memoria organizacional
+  debe distinguir un acuerdo alcanzado por consenso de uno impuesto por
+  arbitraje.
+- No inventa una decisión nueva de la nada: resuelve el conflicto concreto
+  que quedó señalado al escalar, con la información que el propietario y
+  los participantes ya pusieron sobre la mesa.
+
+En la jerarquía, el Arquitecto Principal está al mismo nivel que el SGCO:
+es parte del sistema de coordinación, no de los agentes especializados. Su
+existencia es lo que evita que una decisión compartida u organizacional se
+quede bloqueada indefinidamente por falta de consenso.
+
+## 7. Formato de una Propuesta de Acuerdo
 
 ```
 Propuesta de Acuerdo
@@ -138,7 +166,7 @@ Justificación:        <por qué esta propuesta protege mejor a la organización
 Impacto esperado:     <qué cambia, qué permanece igual>
 ```
 
-## 7. Formato del Registro de Decisión Organizacional (RDO)
+## 8. Formato del Registro de Decisión Organizacional (RDO)
 
 ```
 Registro de Decisión Organizacional
@@ -148,6 +176,7 @@ Dominio propietario:        <dominio>
 Dominios participantes:     <lista>
 Acuerdos alcanzados:        <qué se acordó>
 Desacuerdos resueltos:      <si hubo, cómo se resolvieron>
+Resuelto por Arquitecto:    <sí/no, y por qué si aplica>
 Decisión final:             <la decisión concreta a implementar>
 Impacto por dominio:        <qué le toca hacer a cada dominio>
 Estado:                     Cerrada | Escalada
