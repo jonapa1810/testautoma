@@ -1,0 +1,24 @@
+{
+  "co_clave": "CO-001",
+  "decision_organizacional": "modelo_disponibilidad",
+  "dominio_propietario": "PMS",
+  "dominios_participantes": [
+    "API"
+  ],
+  "tipo": "compartida",
+  "cambio_recibido": "La disponibilidad se calculaba por hotel; ahora una habitación puede tener disponibilidad compartida entre hoteles.",
+  "acuerdos_alcanzados": "El cálculo de disponibilidad se hace por habitación, no por hotel.",
+  "respuestas": {
+    "API": {
+      "tipo": "acepto",
+      "justificacion": "El endpoint de disponibilidad puede aceptar múltiples hotel_id sin cambiar su forma de respuesta."
+    }
+  },
+  "decision_final": "La disponibilidad se calcula por habitación y se proyecta a cada hotel asociado.",
+  "impacto_por_dominio": {
+    "PMS": "recalcular disponibilidad a nivel de habitación.",
+    "API": "exponer disponibilidad por habitación en el endpoint existente."
+  },
+  "estado": "cerrada",
+  "cerrada_en": "2026-08-09T20:54:46.946725+00:00"
+}

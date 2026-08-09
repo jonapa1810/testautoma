@@ -1,0 +1,31 @@
+{
+  "co_clave": "CO-001",
+  "decision_organizacional": "relacion_hotel_habitacion",
+  "dominio_propietario": "PMS",
+  "dominios_participantes": [
+    "CMS",
+    "API"
+  ],
+  "tipo": "compartida",
+  "cambio_recibido": "Ventas quiere vender la misma habitación física bajo dos marcas/hoteles.",
+  "acuerdos_alcanzados": "Una Habitación pasa a tener una lista de Hoteles asociados en vez de uno solo.",
+  "respuestas": {
+    "CMS": {
+      "tipo": "acepto",
+      "justificacion": "El modelo de contenido referencia habitaciones por id; una lista de hoteles no rompe esa referencia."
+    },
+    "API": {
+      "tipo": "acepto",
+      "justificacion": "El contrato ya versiona por reservación; podemos extenderlo sin romper a consumidores existentes."
+    }
+  },
+  "decision_final": "Habitación tendrá 'hoteles: []'; el contrato de API expone 'estadias' en vez de 'hotel_id' singular.",
+  "impacto_por_dominio": {
+    "PMS": "migrar el modelo de Habitación a lista de Hoteles.",
+    "CMS": "actualizar referencias de contenido a habitación (sin cambio de esquema).",
+    "API": "versionar el contrato para exponer 'estadias' manteniendo compatibilidad.",
+    "WEB": "actualizar la pantalla de búsqueda para mostrar los hoteles de una habitación."
+  },
+  "estado": "cerrada",
+  "cerrada_en": "2026-08-09T20:54:46.945367+00:00"
+}

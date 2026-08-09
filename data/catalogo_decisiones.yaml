@@ -1,0 +1,145 @@
+# Catálogo de Decisiones Organizacionales
+#
+# Fuente de verdad que el Bus consulta para saber, ante un cambio de
+# negocio, quién es el dueño de la decisión, quién debe ser consultado, y
+# con qué nivel de gobernanza (tipo) se negocia.
+#
+# Tipo:
+#   exclusiva     → el propietario decide; a los consultados se les informa
+#                   y se escucha su impacto, pero su objeción no bloquea el
+#                   cierre (no tienen veto).
+#   compartida    → se requiere acuerdo real entre propietario y los
+#                   dominios listados; si no lo hay, se escala.
+#   organizacional → como compartida, pero el alcance es "Todos" los
+#                   dominios, no un subconjunto — cambios de este tipo
+#                   afectan a toda la organización.
+
+dominios:
+  - PMS
+  - CMS
+  - API
+  - WEB
+
+decisiones:
+
+  identidad_unica_habitacion:
+    descripcion: Identidad única de una habitación.
+    dominio_propietario: PMS
+    dominios_participantes: [API]
+    tipo: exclusiva
+
+  relacion_hotel_habitacion:
+    descripcion: Relación Hotel ↔ Habitación.
+    dominio_propietario: PMS
+    dominios_participantes: [CMS, API]
+    tipo: compartida
+
+  modelo_disponibilidad:
+    descripcion: Modelo de disponibilidad.
+    dominio_propietario: PMS
+    dominios_participantes: [API]
+    tipo: compartida
+
+  modelo_tarifas:
+    descripcion: Modelo de tarifas.
+    dominio_propietario: PMS
+    dominios_participantes: [API]
+    tipo: compartida
+
+  reglas_reservacion:
+    descripcion: >
+      Reglas de reservación (incluye si una reservación puede incluir
+      habitaciones de más de un hotel).
+    dominio_propietario: PMS
+    dominios_participantes: [API]
+    tipo: compartida
+
+  modelo_editorial_contenido:
+    descripcion: Modelo editorial del contenido.
+    dominio_propietario: CMS
+    dominios_participantes: [WEB]
+    tipo: exclusiva
+
+  organizacion_contenido:
+    descripcion: Organización del contenido.
+    dominio_propietario: CMS
+    dominios_participantes: [WEB]
+    tipo: exclusiva
+
+  flujo_editorial:
+    descripcion: "Flujo editorial (Draft → Review → Published)."
+    dominio_propietario: CMS
+    dominios_participantes: [WEB]
+    tipo: exclusiva
+
+  estrategia_seo:
+    descripcion: Estrategia SEO.
+    dominio_propietario: CMS
+    dominios_participantes: [WEB]
+    tipo: compartida
+
+  relacion_contenido_entidades_negocio:
+    descripcion: Relación entre contenido y entidades del negocio.
+    dominio_propietario: CMS
+    dominios_participantes: [PMS, API]
+    tipo: compartida
+
+  contrato_publicacion_contenido:
+    descripcion: Contrato de publicación del contenido.
+    dominio_propietario: API
+    dominios_participantes: [CMS, WEB]
+    tipo: compartida
+
+  contratos_publicos_integracion:
+    descripcion: Contratos públicos de integración.
+    dominio_propietario: API
+    dominios_participantes: [PMS, CMS, WEB]
+    tipo: organizacional
+
+  estrategia_versionado:
+    descripcion: Estrategia de versionado.
+    dominio_propietario: API
+    dominios_participantes: [Todos]
+    tipo: organizacional
+
+  compatibilidad_entre_versiones:
+    descripcion: Compatibilidad entre versiones.
+    dominio_propietario: API
+    dominios_participantes: [Todos]
+    tipo: organizacional
+
+  eventos_publicados_entre_dominios:
+    descripcion: Eventos publicados entre dominios.
+    dominio_propietario: API
+    dominios_participantes: [PMS, CMS]
+    tipo: compartida
+
+  navegacion_sitio:
+    descripcion: Navegación del sitio.
+    dominio_propietario: WEB
+    dominios_participantes: [CMS]
+    tipo: exclusiva
+
+  composicion_visual_paginas:
+    descripcion: Composición visual de páginas.
+    dominio_propietario: WEB
+    dominios_participantes: [CMS]
+    tipo: exclusiva
+
+  biblioteca_componentes_reutilizables:
+    descripcion: Biblioteca de componentes reutilizables.
+    dominio_propietario: WEB
+    dominios_participantes: [CMS]
+    tipo: exclusiva
+
+  estrategia_renderizado:
+    descripcion: Estrategia de renderizado.
+    dominio_propietario: WEB
+    dominios_participantes: [API]
+    tipo: compartida
+
+  experiencia_busqueda_habitaciones:
+    descripcion: Experiencia de búsqueda de habitaciones.
+    dominio_propietario: WEB
+    dominios_participantes: [PMS, CMS]
+    tipo: compartida
